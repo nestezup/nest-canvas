@@ -1,11 +1,16 @@
 {
   "name": "nest-canvas",
   "private": true,
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "bun run --filter './apps/*' dev",
     "build": "bun run --filter web build",
     "start": "bun run --filter server start",
     "test": "bun test"
-  }
+  },
+  "license": "MIT",
+  "description": "Personal infinite canvas — Obsidian-compatible JSON Canvas, mermaid, pressure-sensitive freehand, AI (MCP) drawing"
 }

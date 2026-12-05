@@ -74,6 +74,27 @@ claude mcp add nest-canvas -- bun run /path/to/nest-canvas/packages/mcp/src/inde
 
 자세한 도구 목록과 사용 팁은 [`packages/mcp/README.md`](packages/mcp/README.md).
 
+## 가져다 고쳐 쓰기 / PR
+
+- **포크해서 쓰기**: `git clone` → `bun install` → `bun dev`. 데이터는 `data/`에 쌓이므로 커밋할 필요 없음(gitignore).
+- **기능 추가 지점**
+  - 새 노드 타입: `apps/web/src/canvas/nodes.tsx`(렌더러) + `apps/server/src/types.ts`·`routes/sceneOps.ts`(검증) + `toRFNode` 매핑
+  - 새 API: `apps/server/src/routes/` 라우터 추가 → MCP 도구도 `packages/mcp/src/index.ts`에 추가하면 AI가 바로 사용
+  - 디자인 시스템: `styles.css` · 스케치 렌더 `canvas/sketch.tsx` · 테마 `mermaidThemes.ts`
+- **PR 환영**: 테스트(`bun test`)와 타입체크(`bunx tsc --noEmit`)를 통과시켜 주세요. 동작 변경은 API 명세(`docs/API.md`)도 함께 갱신합니다.
+
+## Docker (선택)
+
+개인 로컬 사용에는 Docker가 필요 없습니다. 다른 기기·서버에 상시 띄울 때만:
+
+```bash
+docker compose up -d --build   # http://localhost:8787, ./data 볼륨에 문서 저장
+```
+
+## API 명세
+
+REST 엔드포인트·WebSocket 이벤트·노드 스키마·에러(409) 규칙: [`docs/API.md`](docs/API.md)
+
 ## 구조
 
 ```
@@ -95,3 +116,7 @@ data/       (git 제외) documents/*.canvas · fonts/ · snapshots/
 ```bash
 bun test    # 서버 14 · 웹 17 (변환/병합/충돌/드로잉 헬퍼)
 ```
+
+## 라이선스
+
+[MIT](LICENSE) — 포크·수정·재배포 자유. 다만 번들된 손글씨 폰트(Gaegu·Nanum Pen Script·Single Day)는 각각 SIL Open Font License를 따릅니다.
