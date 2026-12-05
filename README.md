@@ -8,6 +8,20 @@
                         opencode / Claude Code
 ```
 
+## 스크린샷
+
+**캔버스 — 손그림 테두리 · 손글씨 · 필압 스트로크 · 연결선**
+
+![캔버스 메인](docs/images/canvas-main.png)
+
+**머메이드 — 붙여넣으면 라이브 미리보기 → 편집 가능한 카드로 변환 (테마 8종)**
+
+![머메이드 다이얼로그](docs/images/mermaid-dialog.png)
+
+**기능 지도 (앱에서 MCP로 그린 문서)**
+
+![기능 지도](docs/images/feature-map.png)
+
 ## 주요 기능
 
 **캔버스**
