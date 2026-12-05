@@ -1,0 +1,11 @@
+{
+  "name": "nest-canvas",
+  "private": true,
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "bun run --filter './apps/*' dev",
+    "build": "bun run --filter web build",
+    "start": "bun run --filter server start",
+    "test": "bun test"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+dist/
+data/
+.DS_Store
+*.log
+
+# 로컬 도구/인프라 상태 (개인 설정, 서버 주소 포함)
+.claude/
+CLAUDE.md
+
+# 에디터
+.vscode/
+.idea/
+*.tsbuildinfo
